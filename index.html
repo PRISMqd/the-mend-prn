@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MendPRN — Nurse-Formulated Non-Pharmacologic Comfort Intervention | PRISMqd</title>
+<meta name="description" content="MendPRN is a nurse-formulated, CBD-free, non-pharmacologic topical intervention designed to support pain, inflammation, and nervous system regulation at the bedside. Developed by PRISMqd LLC.">
+<style>
+  :root {
+    --ink: #1a1d1a;
+    --paper: #faf8f4;
+    --moss: #4a5a45;
+    --moss-deep: #2f3a2c;
+    --clay: #b0673f;
+    --line: #ddd6c9;
+    --muted: #6b6558;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Georgia', 'Iowan Old Style', serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  header.top {
+    padding: 28px 0 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--moss-deep);
+    font-weight: 600;
+  }
+  .brand span { color: var(--clay); }
+  .hero {
+    padding: 64px 0 40px;
+    text-align: center;
+  }
+  .kicker {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--moss);
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-size: 44px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--moss-deep);
+    margin-bottom: 14px;
+  }
+  .sub {
+    font-size: 19px;
+    color: var(--muted);
+    font-style: italic;
+    max-width: 520px;
+    margin: 0 auto 32px;
+  }
+  .lede {
+    font-size: 17px;
+    max-width: 560px;
+    margin: 0 auto 36px;
+  }
+  .cta-row { margin-bottom: 10px; }
+  .btn {
+    display: inline-block;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--moss-deep);
+    color: var(--paper);
+    padding: 15px 36px;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn:hover { background: var(--clay); }
+  .fine {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 14px;
+  }
+  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  h2 {
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--moss-deep);
+    margin-bottom: 18px;
+  }
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--moss-deep);
+    margin-bottom: 6px;
+    letter-spacing: 0.01em;
+  }
+  p { margin-bottom: 14px; font-size: 16px; }
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 24px;
+  }
+  @media (max-width: 620px) { .grid2 { grid-template-columns: 1fr; } }
+  .card {
+    background: #ffffffaa;
+    border: 1px solid var(--line);
+    padding: 22px;
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 22px 0 6px;
+  }
+  .badge {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.03em;
+    color: var(--moss-deep);
+    border: 1px solid var(--moss);
+    padding: 6px 12px;
+    border-radius: 2px;
+  }
+  ul.check { list-style: none; margin: 18px 0; }
+  ul.check li {
+    padding-left: 26px;
+    position: relative;
+    margin-bottom: 10px;
+    font-size: 15.5px;
+  }
+  ul.check li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--clay);
+  }
+  .formula-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14.5px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  .formula-table th, .formula-table td {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .formula-table th {
+    color: var(--moss-deep);
+    font-weight: 600;
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .cbd-free-banner {
+    background: var(--moss-deep);
+    color: var(--paper);
+    padding: 26px 28px;
+    margin: 26px 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  .cbd-free-banner .label {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #c9d4c5;
+    margin-bottom: 8px;
+  }
+  .cbd-free-banner p { color: var(--paper); font-size: 15px; margin-bottom: 0; }
+  form {
+    max-width: 420px;
+    margin: 30px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  input[type="email"], input[type="text"] {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: 15px;
+  }
+  form .btn { width: 100%; }
+  .form-msg {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 13px;
+    text-align: center;
+    margin-top: 10px;
+    display: none;
+  }
+  .form-msg.ok { color: var(--moss); display: block; }
+  .form-msg.err { color: var(--clay); display: block; }
+  footer {
+    padding: 40px 0 60px;
+    text-align: center;
+  }
+  footer .sans { font-size: 13px; color: var(--muted); }
+  .disclaimer {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 11.5px;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 20px auto 0;
+    line-height: 1.6;
+  }
+  .quote {
+    font-style: italic;
+    font-size: 18px;
+    color: var(--moss-deep);
+    border-left: 3px solid var(--clay);
+    padding-left: 20px;
+    margin: 24px 0;
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">PRISM<span>qd</span></div>
+  </div>
+</header>
+
+<div class="hero wrap">
+  <div class="kicker">Pilot Interest — Early Access</div>
+  <h1>MendPRN</h1>
+  <p class="sub">A nurse-formulated, non-pharmacologic comfort intervention. Built for the bedside.</p>
+  <p class="lede">MendPRN is a plant-based topical intervention developed by a critical care nurse to support pain relief, inflammation reduction, and nervous system regulation, without medication, sedation, or added clinical burden.</p>
+  <div class="cta-row">
+    <a href="#reserve" class="btn">Request Pilot Access</a>
+  </div>
+  <p class="fine">No cost. No obligation. We'll contact you about pilot samples and clinical materials.</p>
+</div>
+
+<section class="wrap">
+  <div class="cbd-free-banner">
+    <div class="label">Formulation Notice</div>
+    <p>MendPRN is formulated entirely without CBD or cannabis-derived compounds. Its analgesic and anti-inflammatory action is carried by hops extract (Humulus lupulus) at clinical-strength concentration, paired with white willow bark, to meet the regulatory and formulary requirements of hospital and clinical settings.</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>What It Is</h2>
+  <p>MendPRN is a nurse-driven, non-invasive, evidence-aligned intervention designed to engage the parasympathetic nervous system through olfactory-limbic signaling, promoting vagal tone and supporting autonomic balance, reduced perceived pain, and eased emotional reactivity, without medication.</p>
+  <p>Every ingredient is organic, non-toxic, and selected to respect the integrity of the skin and the nervous system. The formulation is rich in anti-inflammatory and skin-supportive botanicals, offering a sensory anchor that enhances interoception and restores comfort from the outside in.</p>
+  <p>Packaged for single-patient use in a sealed, mess-free format, MendPRN is designed for nurse-initiated comfort rounds or patient-directed use before, during, or after painful or stressful moments.</p>
+</section>
+
+<section class="wrap">
+  <h2>How Hops Carries the Formula</h2>
+  <p>In place of CBD, MendPRN uses hops extract (<em>Humulus lupulus</em>) at double the standard concentration used in PRISMqd's consumer-facing formulations, paired with white willow bark extract for salicin-based anti-inflammatory support.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Hops Extract</h3>
+      <p style="font-size:14.5px; margin-bottom:0;">Active components humulone and lupulone inhibit NF-κB signaling, reducing inflammatory cytokine production. Contains lipophilic compounds that support moderate skin absorption.</p>
+    </div>
+    <div class="card">
+      <h3>White Willow Bark</h3>
+      <p style="font-size:14.5px; margin-bottom:0;">Salicin content provides prostaglandin-pathway anti-inflammatory action, introducing aspirin-adjacent mechanism without synthetic salicylates.</p>
+    </div>
+  </div>
+  <p style="margin-top:22px; font-size:13px; color:var(--muted);">Reference: Karabin, M., Hudcova, T., Jelinek, L., &amp; Dostalek, P. (2015). Biotransformations and biological activities of hop flavonoids. <em>Biotechnology Advances, 33</em>(6), 1063–1090.</p>
+</section>
+
+<section class="wrap">
+  <h2>Why It Fits the Clinical Environment</h2>
+  <ul class="check">
+    <li>No petroleum, plastics, or forever chemicals, reducing infection and skin-barrier risk in immunocompromised patients</li>
+    <li>No synthetics, hormone disruptors, or artificial fragrances, supporting endocrine safety and reducing mucosal irritation risk</li>
+    <li>Non-pharmacologic, non-opioid, non-sedating, reducing reliance on PRN medications tied to fall and delirium risk</li>
+    <li>Sealed, single-patient use format compatible with existing infection control protocols</li>
+    <li>No added education, training, equipment, or storage space required to implement</li>
+  </ul>
+</section>
+
+<section class="wrap">
+  <h2>Alignment with Institutional Priorities</h2>
+  <div class="badge-row">
+    <span class="badge">Joint Commission</span>
+    <span class="badge">Magnet Innovation</span>
+    <span class="badge">CMS Safety Benchmarks</span>
+    <span class="badge">HCAHPS</span>
+    <span class="badge">Trauma-Informed Care (AACN)</span>
+  </div>
+  <p style="margin-top:16px;">Aligned with Joint Commission standards calling for non-pharmacologic pain management options and patient-centered care. Aligns with Magnet innovation priorities by embodying nurse-led practice change and trauma-informed delivery. Supports CMS pain management and safety benchmarks by reducing reliance on PRN medications, which lowers fall and delirium risk. May support HCAHPS scores tied to comfort and emotional support, which directly affect value-based reimbursement.</p>
+  <div class="quote">"Aligned with the AACN's framing of trauma-informed care as a basic means to patient care, much as hand washing and gloves."</div>
+</section>
+
+<section class="wrap" id="reserve">
+  <h2>Request Pilot Access</h2>
+  <p>PRISMqd is currently seeking early pilot partners interested in advancing evidence-based, nurse-driven non-pharmacologic care. Leave your information and we will reach out with clinical rationale, sample availability, and pilot terms.</p>
+  <form id="hero-form" method="POST" action="https://formspree.io/f/xykqdaej">
+    <input type="text" name="name" placeholder="Name" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="text" name="facility" placeholder="Facility / Organization (optional)">
+    <input type="hidden" name="source" value="MendPRN presale page">
+    <button type="submit" class="btn">Request Pilot Access</button>
+  </form>
+  <div class="form-msg" id="form-msg"></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="sans" style="margin-bottom: 4px;">PRISMqd LLC</p>
+    <p class="sans">Developed by Jennifer Torrez, BSN, RN, Founder</p>
+    <p class="disclaimer">These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. MendPRN is intended as a non-pharmacologic comfort intervention and is not a substitute for medical care, clinical judgment, or prescribed treatment.</p>
+    <p class="disclaimer" style="margin-top:16px;">© 2026 PRISMqd LLC. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  const form = document.getElementById('hero-form');
+  const msg = document.getElementById('form-msg');
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const data = new FormData(form);
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+      if (response.ok) {
+        msg.textContent = "Thank you. We'll be in touch about pilot access.";
+        msg.className = 'form-msg ok';
+        form.reset();
+      } else {
+        msg.textContent = "Something went wrong. Please try again or email jen@prismqd.ai directly.";
+        msg.className = 'form-msg err';
+      }
+    } catch (error) {
+      msg.textContent = "Something went wrong. Please try again or email jen@prismqd.ai directly.";
+      msg.className = 'form-msg err';
+    }
+  });
+</script>
+
+</body>
+</html>
