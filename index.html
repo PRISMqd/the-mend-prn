@@ -5,6 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MendPRN — Nurse-Formulated Non-Pharmacologic Comfort Intervention | PRISMqd</title>
 <meta name="description" content="MendPRN is a nurse-formulated, CBD-free, non-pharmacologic topical intervention designed to support pain, inflammation, and nervous system regulation at the bedside. Developed by PRISMqd LLC.">
+
+<!-- Google tag (gtag.js) — replace G-XXXXXXXXXX with the real GA4 measurement ID before this will report data -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+
+<!-- Meta Pixel — replace 0000000000000000 with the real Pixel ID before this will report data -->
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '0000000000000000');
+  fbq('track', 'PageView');
+</script>
+
 <style>
   :root {
     --ink: #1a1d1a;
@@ -187,7 +211,7 @@
     flex-direction: column;
     gap: 10px;
   }
-  input[type="email"], input[type="text"] {
+  input[type="email"], input[type="text"], select {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     padding: 13px 14px;
     border: 1px solid var(--line);
@@ -195,6 +219,42 @@
     font-size: 15px;
   }
   form .btn { width: 100%; }
+  .form-progress {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    max-width: 420px;
+    margin: 26px auto 0;
+  }
+  .step-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--line);
+  }
+  .step-dot.active { background: var(--clay); }
+  .step-dot.done { background: var(--moss); }
+  .form-step { display: flex; flex-direction: column; gap: 10px; }
+  .form-step[hidden] { display: none; }
+  .step-btn-row { display: flex; gap: 10px; }
+  .step-btn-row .btn { width: 100%; }
+  .btn-secondary {
+    background: transparent;
+    color: var(--moss-deep);
+    border: 1px solid var(--moss);
+  }
+  .btn-secondary:hover { background: transparent; color: var(--clay); border-color: var(--clay); }
+  .review {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 14px;
+    border: 1px solid var(--line);
+    background: #fff;
+    padding: 14px 16px;
+    margin-bottom: 4px;
+  }
+  .review dt { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 8px; }
+  .review dt:first-child { margin-top: 0; }
+  .review dd { color: var(--ink); margin: 2px 0 0; }
   .form-msg {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: 13px;
@@ -303,12 +363,41 @@
 <section class="wrap" id="reserve">
   <h2>Request Pilot Access</h2>
   <p>PRISMqd is currently seeking early pilot partners interested in advancing evidence-based, nurse-driven non-pharmacologic care. Leave your information and we will reach out with clinical rationale, sample availability, and pilot terms.</p>
+  <div class="form-progress" id="form-progress">
+    <span class="step-dot active" data-step="1"></span>
+    <span class="step-dot" data-step="2"></span>
+    <span class="step-dot" data-step="3"></span>
+  </div>
+
   <form id="hero-form" method="POST" action="https://formspree.io/f/xykqdaej">
-    <input type="text" name="name" placeholder="Name" required>
-    <input type="email" name="email" placeholder="Email" required>
-    <input type="text" name="facility" placeholder="Facility / Organization (optional)">
-    <input type="hidden" name="source" value="MendPRN presale page">
-    <button type="submit" class="btn">Request Pilot Access</button>
+    <div class="form-step" data-step="1">
+      <input type="text" name="name" placeholder="Name" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <button type="button" class="btn step-next" data-next="2">Continue</button>
+    </div>
+    <div class="form-step" data-step="2" hidden>
+      <input type="text" name="facility" placeholder="Facility / Organization (optional)">
+      <select name="role">
+        <option value="">Your Role (optional)</option>
+        <option value="Bedside RN">Bedside RN</option>
+        <option value="Charge Nurse">Charge Nurse</option>
+        <option value="Nurse Manager / Director">Nurse Manager / Director</option>
+        <option value="Clinical Educator">Clinical Educator</option>
+        <option value="Other">Other</option>
+      </select>
+      <div class="step-btn-row">
+        <button type="button" class="btn btn-secondary step-back" data-back="1">Back</button>
+        <button type="button" class="btn step-next" data-next="3">Continue</button>
+      </div>
+    </div>
+    <div class="form-step" data-step="3" hidden>
+      <dl class="review" id="form-review"></dl>
+      <input type="hidden" name="source" value="MendPRN presale page">
+      <div class="step-btn-row">
+        <button type="button" class="btn btn-secondary step-back" data-back="2">Back</button>
+        <button type="submit" class="btn">Request Pilot Access</button>
+      </div>
+    </div>
   </form>
   <div class="form-msg" id="form-msg"></div>
 </section>
@@ -323,8 +412,80 @@
 </footer>
 
 <script>
+  function track(event, params) {
+    params = params || {};
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(Object.assign({ event: event }, params));
+  }
+
+  // Funnel: signup section reached
+  const reserveSection = document.getElementById('reserve');
+  if ('IntersectionObserver' in window) {
+    const sectionObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          track('view_signup_section');
+          observer.disconnect();
+        }
+      });
+    }, { threshold: 0.4 });
+    sectionObserver.observe(reserveSection);
+  }
+
   const form = document.getElementById('hero-form');
   const msg = document.getElementById('form-msg');
+  const steps = Array.from(form.querySelectorAll('.form-step'));
+  const dots = Array.from(document.querySelectorAll('#form-progress .step-dot'));
+  const review = document.getElementById('form-review');
+  let formStarted = false;
+
+  form.querySelectorAll('input[name="name"], input[name="email"]')[0].addEventListener('focus', function () {
+    if (!formStarted) {
+      formStarted = true;
+      track('form_start');
+    }
+  }, { once: true });
+
+  function showStep(stepNum) {
+    steps.forEach(function (stepEl) {
+      stepEl.hidden = stepEl.dataset.step !== String(stepNum);
+    });
+    dots.forEach(function (dot) {
+      const dotStep = Number(dot.dataset.step);
+      dot.classList.toggle('active', dotStep === stepNum);
+      dot.classList.toggle('done', dotStep < stepNum);
+    });
+    if (stepNum === 3) {
+      const data = new FormData(form);
+      review.innerHTML =
+        '<dt>Name</dt><dd>' + (data.get('name') || '') + '</dd>' +
+        '<dt>Email</dt><dd>' + (data.get('email') || '') + '</dd>' +
+        '<dt>Facility / Organization</dt><dd>' + (data.get('facility') || '—') + '</dd>' +
+        '<dt>Role</dt><dd>' + (data.get('role') || '—') + '</dd>';
+    }
+  }
+
+  form.querySelectorAll('.step-next').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const currentStep = btn.closest('.form-step');
+      const fields = Array.from(currentStep.querySelectorAll('input, select'));
+      const invalidField = fields.find(function (el) { return !el.checkValidity(); });
+      if (invalidField) {
+        invalidField.reportValidity();
+        return;
+      }
+      const nextStep = Number(btn.dataset.next);
+      track('form_step_complete', { step: Number(currentStep.dataset.step) });
+      showStep(nextStep);
+    });
+  });
+
+  form.querySelectorAll('.step-back').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      showStep(Number(btn.dataset.back));
+    });
+  });
+
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
     const data = new FormData(form);
@@ -337,7 +498,11 @@
       if (response.ok) {
         msg.textContent = "Thank you. We'll be in touch about pilot access.";
         msg.className = 'form-msg ok';
+        track('form_submit');
+        if (typeof fbq === 'function') { fbq('track', 'Lead'); }
         form.reset();
+        formStarted = false;
+        showStep(1);
       } else {
         msg.textContent = "Something went wrong. Please try again or email jen@prismqd.ai directly.";
         msg.className = 'form-msg err';
