@@ -39,19 +39,23 @@ jobs:
           fi
 
       - name: Reject placeholder analytics that still load third parties
+        if: always()
         shell: bash
         run: |
           set -euo pipefail
+          failed=0
           if grep -q 'googletagmanager\.com/gtag/js?id=G-XXXXXXXXXX' index.html; then
             echo '::error file=index.html::Release blocked: placeholder GA4 configuration still loads Google Tag Manager. Unconfigured analytics must fail closed without third-party requests.'
-            exit 1
+            failed=1
           fi
           if grep -q 'connect\.facebook\.net/en_US/fbevents\.js' index.html && grep -q "fbq('init', '0000000000000000')" index.html; then
             echo '::error file=index.html::Release blocked: placeholder Meta Pixel configuration still loads a third-party tracking script. Unconfigured analytics must fail closed without third-party requests.'
-            exit 1
+            failed=1
           fi
+          exit "$failed"
 
       - name: Reject committed high-confidence secret shapes
+        if: always()
         shell: bash
         run: |
           set -euo pipefail
@@ -61,6 +65,7 @@ jobs:
           fi
 
       - name: Verify pilot form stays on the reviewed Formspree destination
+        if: always()
         shell: bash
         run: |
           set -euo pipefail
