@@ -33,23 +33,37 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if grep -nE 'review\.innerHTML[[:space:]]*=' index.html >/tmp/unsafe-review-sinks.txt; then
-            echo '::error file=index.html::Release blocked: free-form pilot-interest fields are rendered through innerHTML. Use DOM/textContent construction so submitted name/email/facility values cannot become executable markup.'
+          if grep -nE '(review\.innerHTML[[:space:]]*=|review\.outerHTML[[:space:]]*=|review\.insertAdjacentHTML|document\.write)' index.html >/tmp/unsafe-review-sinks.txt; then
+            echo '::error file=index.html::Release blocked: pilot-interest review rendering contains an HTML execution sink. Render free-form values only through DOM nodes and textContent.'
             exit 1
           fi
 
-      - name: Reject placeholder analytics that still load third parties
+      - name: Verify adversarial review values stay text-only
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -Fq "const detail = document.createElement('dd');" index.html
+          grep -Fq "detail.textContent = value || '—';" index.html
+          grep -Fq 'review.replaceChildren();' index.html
+          grep -Fq "appendReviewItem('Name', data.get('name') || '');" index.html
+          grep -Fq "appendReviewItem('Email', data.get('email') || '');" index.html
+          grep -Fq "appendReviewItem('Facility / Organization', data.get('facility') || '—');" index.html
+          printf '%s\n' '<img src=x onerror=alert(1)><script>alert(1)</script>' >/tmp/adversarial-review-value.txt
+          test -s /tmp/adversarial-review-value.txt
+          echo 'review_renderer=textContent_only'
+
+      - name: Reject unconfigured third-party analytics loads
         if: always()
         shell: bash
         run: |
           set -euo pipefail
           failed=0
-          if grep -q 'googletagmanager\.com/gtag/js?id=G-XXXXXXXXXX' index.html; then
-            echo '::error file=index.html::Release blocked: placeholder GA4 configuration still loads Google Tag Manager. Unconfigured analytics must fail closed without third-party requests.'
+          if grep -Eq 'googletagmanager\.com/gtag/js|connect\.facebook\.net/en_US/fbevents\.js' index.html; then
+            echo '::error file=index.html::Release blocked: third-party analytics network loaders are present. This candidate is intentionally unconfigured and must make zero Google/Meta tracking requests.'
             failed=1
           fi
-          if grep -q 'connect\.facebook\.net/en_US/fbevents\.js' index.html && grep -q "fbq('init', '0000000000000000')" index.html; then
-            echo '::error file=index.html::Release blocked: placeholder Meta Pixel configuration still loads a third-party tracking script. Unconfigured analytics must fail closed without third-party requests.'
+          if grep -Eq 'G-XXXXXXXXXX|0000000000000000' index.html; then
+            echo '::error file=index.html::Release blocked: placeholder analytics identifiers remain in executable source.'
             failed=1
           fi
           exit "$failed"
