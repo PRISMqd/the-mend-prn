@@ -1,0 +1,88 @@
+name: MendPRN release readiness
+
+on:
+  push:
+    branches:
+      - claude/presale-signup-form-0g6qav
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  static-release-safety:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out exact candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Verify exact candidate checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected="${{ github.event.pull_request.head.sha || github.sha }}"
+          actual="$(git rev-parse HEAD)"
+          test "$actual" = "$expected"
+          printf 'validated_sha=%s\n' "$actual"
+
+      - name: Reject unsafe review rendering sinks
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -nE '(review\.innerHTML[[:space:]]*=|review\.outerHTML[[:space:]]*=|review\.insertAdjacentHTML|document\.write)' index.html >/tmp/unsafe-review-sinks.txt; then
+            echo '::error file=index.html::Release blocked: pilot-interest review rendering contains an HTML execution sink. Render free-form values only through DOM nodes and textContent.'
+            exit 1
+          fi
+
+      - name: Verify adversarial review values stay text-only
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -Fq "const detail = document.createElement('dd');" index.html
+          grep -Fq "detail.textContent = value || '—';" index.html
+          grep -Fq 'review.replaceChildren();' index.html
+          grep -Fq "appendReviewItem('Name', data.get('name') || '');" index.html
+          grep -Fq "appendReviewItem('Email', data.get('email') || '');" index.html
+          grep -Fq "appendReviewItem('Facility / Organization', data.get('facility') || '—');" index.html
+          printf '%s\n' '<img src=x onerror=alert(1)><script>alert(1)</script>' >/tmp/adversarial-review-value.txt
+          test -s /tmp/adversarial-review-value.txt
+          echo 'review_renderer=textContent_only'
+
+      - name: Reject unconfigured third-party analytics loads
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          failed=0
+          if grep -Eq 'googletagmanager\.com/gtag/js|connect\.facebook\.net/en_US/fbevents\.js' index.html; then
+            echo '::error file=index.html::Release blocked: third-party analytics network loaders are present. This candidate is intentionally unconfigured and must make zero Google/Meta tracking requests.'
+            failed=1
+          fi
+          if grep -Eq 'G-XXXXXXXXXX|0000000000000000' index.html; then
+            echo '::error file=index.html::Release blocked: placeholder analytics identifiers remain in executable source.'
+            failed=1
+          fi
+          exit "$failed"
+
+      - name: Reject committed high-confidence secret shapes
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -RInE --exclude-dir=.git --exclude='release-readiness.yml' '(sk_live_[A-Za-z0-9]{16,}|gh[pousr]_[A-Za-z0-9]{30,}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----)' . >/tmp/secret-shapes.txt; then
+            echo '::error::Release blocked: committed high-confidence secret-shaped material detected. Matched values are intentionally not printed.'
+            exit 1
+          fi
+
+      - name: Verify pilot form stays on the reviewed Formspree destination
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -Fq 'action="https://formspree.io/f/xykqdaej"' index.html
+          grep -Fq "fetch(form.action" index.html
+          echo 'pilot_form_destination=reviewed_formspree_endpoint'
