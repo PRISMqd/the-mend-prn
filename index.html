@@ -6,27 +6,9 @@
 <title>MendPRN — Nurse-Formulated Non-Pharmacologic Comfort Intervention | PRISMqd</title>
 <meta name="description" content="MendPRN is a nurse-formulated, CBD-free, non-pharmacologic topical intervention designed to support pain, inflammation, and nervous system regulation at the bedside. Developed by PRISMqd LLC.">
 
-<!-- Google tag (gtag.js) — replace G-XXXXXXXXXX with the real GA4 measurement ID before this will report data -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<!-- First-party funnel events only. Third-party analytics remain disabled until real IDs and privacy/consent configuration are explicitly authorized. -->
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){ dataLayer.push(arguments); }
-  gtag('js', new Date());
-  gtag('config', 'G-XXXXXXXXXX');
-</script>
-
-<!-- Meta Pixel — replace 0000000000000000 with the real Pixel ID before this will report data -->
-<script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '0000000000000000');
-  fbq('track', 'PageView');
 </script>
 
 <style>
@@ -446,6 +428,14 @@
     }
   }, { once: true });
 
+  function appendReviewItem(label, value) {
+    const term = document.createElement('dt');
+    term.textContent = label;
+    const detail = document.createElement('dd');
+    detail.textContent = value || '—';
+    review.append(term, detail);
+  }
+
   function showStep(stepNum) {
     steps.forEach(function (stepEl) {
       stepEl.hidden = stepEl.dataset.step !== String(stepNum);
@@ -457,11 +447,11 @@
     });
     if (stepNum === 3) {
       const data = new FormData(form);
-      review.innerHTML =
-        '<dt>Name</dt><dd>' + (data.get('name') || '') + '</dd>' +
-        '<dt>Email</dt><dd>' + (data.get('email') || '') + '</dd>' +
-        '<dt>Facility / Organization</dt><dd>' + (data.get('facility') || '—') + '</dd>' +
-        '<dt>Role</dt><dd>' + (data.get('role') || '—') + '</dd>';
+      review.replaceChildren();
+      appendReviewItem('Name', data.get('name') || '');
+      appendReviewItem('Email', data.get('email') || '');
+      appendReviewItem('Facility / Organization', data.get('facility') || '—');
+      appendReviewItem('Role', data.get('role') || '—');
     }
   }
 
