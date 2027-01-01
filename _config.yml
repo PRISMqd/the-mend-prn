@@ -1,0 +1,6 @@
+# Pause publication of this repository on GitHub Pages. Revert this commit to restore the prior build.
+exclude:
+  - "index.html"
+include:
+  - "404.html"
+keep_files: []
